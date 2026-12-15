@@ -1,0 +1,34 @@
+{
+  "name": "customizable-github-action",
+  "version": "0.1.0",
+  "description": "Customizable GitHub Action that notifies a Slack channel about pull request updates",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "local": "tsx src/local.ts",
+    "check-slack": "tsx src/check-slack.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "lint": "eslint src test",
+    "build": "ncc build src/index.ts -o dist"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@slack/web-api": "^8.8.0"
+  },
+  "devDependencies": {
+    "@octokit/webhooks-types": "^7.6.1",
+    "@types/node": "^26.6.12",
+    "@vercel/ncc": "^0.45.1",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
