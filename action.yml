@@ -1,0 +1,35 @@
+name: Slack PR Notifications
+description: Notify a Slack channel when a pull request is opened, closed, merged, approved or rejected
+author: Itslucassantos
+
+inputs:
+  slack-token:
+    description: Slack bot token (xoxb-...). Pass it from a secret.
+    required: true
+  slack-channel-id:
+    description: ID of the Slack channel to post to
+    required: true
+  events:
+    description: Comma-separated states that send a message (opened, closed, merged, approved, rejected). "closed" includes merged.
+    required: false
+    default: opened,closed,approved,rejected
+  message-template:
+    description: Custom message text with the placeholders {id}, {title}, {author}, {url} and {status}
+    required: false
+  mention:
+    description: Slack user or group to ping, such as <@USER_ID> or <!subteam^GROUP_ID>
+    required: false
+  dry-run:
+    description: Set to "true" to log the message instead of sending it
+    required: false
+    default: 'false'
+
+outputs:
+  sent:
+    description: '"true" if a message was sent, otherwise "false"'
+  message-ts:
+    description: Slack timestamp of the sent message
+
+runs:
+  using: node24
+  main: dist/index.js

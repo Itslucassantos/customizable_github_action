@@ -13,6 +13,8 @@ const [fixture = 'test/fixtures/pull_request.opened.json', eventName] = args.fil
   (arg) => arg !== '--send',
 );
 process.env['INPUT_DRY-RUN'] = String(!send);
+process.env['INPUT_SLACK-TOKEN'] = process.env.SLACK_API_TOKEN ?? '';
+process.env['INPUT_SLACK-CHANNEL-ID'] = process.env.SLACK_CHANNEL_ID ?? '';
 process.env.GITHUB_EVENT_PATH = path.resolve(root, fixture);
 // Fixture files are named <event>.<variant>.json
 process.env.GITHUB_EVENT_NAME = eventName ?? path.basename(fixture).split('.')[0];

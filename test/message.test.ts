@@ -31,3 +31,20 @@ test('escapes Slack control characters', () => {
   assert.ok(!json.includes('<!channel>'));
   assert.ok(json.includes('&lt;!channel&gt; a &amp; b'));
 });
+
+test('fills a custom template, escaping PR text and expanding it only once', () => {
+  const { text, blocks } = buildMessage(
+    { ...pr, title: '<!here> {url}' },
+    { template: '{status} #{id} {title} by {author}: <{url}|open> {other}' },
+  );
+  assert.equal(text, `opened #7 &lt;!here&gt; {url} by octocat: <${pr.url}|open> {other}`);
+  assert.equal(blocks.length, 1);
+});
+
+test('adds the mention to both layouts', () => {
+  for (const template of ['', '{title}']) {
+    const message = buildMessage(pr, { template, mention: '<!subteam^S1>' });
+    assert.ok(message.text.startsWith('<!subteam^S1> '));
+    assert.ok(JSON.stringify(message.blocks).includes('<!subteam^S1>'));
+  }
+});
