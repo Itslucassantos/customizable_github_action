@@ -1,9 +1,9 @@
 // Sends a test message to verify the Slack credentials in envs/.env.
-import path from 'path';
+import path from 'node:path';
 import dotenv from 'dotenv';
 import { WebClient } from '@slack/web-api';
 
-dotenv.config({ path: path.join(__dirname, '..', 'envs', '.env') });
+dotenv.config({ path: path.join(import.meta.dirname, '..', 'envs', '.env') });
 
 async function main(): Promise<void> {
   const { SLACK_API_TOKEN: token, SLACK_CHANNEL_ID: channel } = process.env;
