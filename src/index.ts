@@ -1,10 +1,16 @@
 import * as core from '@actions/core';
 import * as github from '@actions/github';
 import { parseEvent } from './context.js';
+import { isEnabled, parseEvents } from './events.js';
 import { buildMessage } from './message.js';
 import { postMessage } from './slack.js';
 
 async function run(): Promise<void> {
+  const token = core.getInput('slack-token');
+  if (token) core.setSecret(token);
+  core.setOutput('sent', 'false');
+
+  const events = parseEvents(core.getInput('events') || 'opened,closed,approved,rejected');
   const { eventName, payload } = github.context;
   const pr = parseEvent(eventName, payload);
 
@@ -19,20 +25,29 @@ async function run(): Promise<void> {
   core.info(`Branch: ${pr.branch}`);
   core.info(`URL:    ${pr.url}`);
 
-  const message = buildMessage(pr);
+  if (!isEnabled(pr.status, events)) {
+    core.info(`Status "${pr.status}" is not listed in "events", so no message is sent.`);
+    return;
+  }
+
+  const message = buildMessage(pr, {
+    template: core.getInput('message-template'),
+    mention: core.getInput('mention'),
+  });
 
   if (core.getInput('dry-run') === 'true') {
     core.info(`Dry run, message not sent:\n${JSON.stringify(message, null, 2)}`);
     return;
   }
 
-  const { SLACK_API_TOKEN: token, SLACK_CHANNEL_ID: channel } = process.env;
+  const channel = core.getInput('slack-channel-id');
   if (!token || !channel) {
-    throw new Error('Missing SLACK_API_TOKEN or SLACK_CHANNEL_ID');
+    throw new Error('Missing input "slack-token" or "slack-channel-id"');
   }
-  core.setSecret(token);
 
   const ts = await postMessage(token, channel, message);
+  core.setOutput('sent', 'true');
+  core.setOutput('message-ts', ts);
   core.info(`Slack message sent (ts=${ts})`);
 }
 
