@@ -41,8 +41,12 @@ async function run(): Promise<void> {
   }
 
   const channel = core.getInput('slack-channel-id');
-  if (!token || !channel) {
-    throw new Error('Missing input "slack-token" or "slack-channel-id"');
+  const missing = [!token && '"slack-token"', !channel && '"slack-channel-id"'].filter(Boolean);
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing input ${missing.join(' and ')}. Check the names of your secret and variable ` +
+        '(Dependabot pull requests only read Dependabot secrets).',
+    );
   }
 
   const ts = await postMessage(token, channel, message);
