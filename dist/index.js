@@ -35143,8 +35143,10 @@ async function run() {
         return;
     }
     const channel = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getInput */ .V4('slack-channel-id');
-    if (!token || !channel) {
-        throw new Error('Missing input "slack-token" or "slack-channel-id"');
+    const missing = [!token && '"slack-token"', !channel && '"slack-channel-id"'].filter(Boolean);
+    if (missing.length > 0) {
+        throw new Error(`Missing input ${missing.join(' and ')}. Check the names of your secret and variable ` +
+            '(Dependabot pull requests only read Dependabot secrets).');
     }
     const ts = await (0,_slack_js__WEBPACK_IMPORTED_MODULE_5__/* .postMessage */ .u)(token, channel, message);
     _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .setOutput */ .uH('sent', 'true');
@@ -35237,6 +35239,8 @@ const HINTS = {
     not_in_channel: 'invite the bot to the channel or grant it the chat:write.public scope',
     invalid_auth: 'check the Slack bot token',
     channel_not_found: 'check the channel ID (for private channels, invite the bot first)',
+    missing_scope: 'add the chat:write bot scope, then reinstall the Slack app',
+    is_archived: 'unarchive the channel or use another channel ID',
 };
 /** Posts the message and returns its Slack timestamp. */
 async function postMessage(token, channel, message, client = new _slack_web_api__WEBPACK_IMPORTED_MODULE_0__.WebClient(token)) {
