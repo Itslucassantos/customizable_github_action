@@ -5,6 +5,8 @@ const HINTS: Record<string, string> = {
   not_in_channel: 'invite the bot to the channel or grant it the chat:write.public scope',
   invalid_auth: 'check the Slack bot token',
   channel_not_found: 'check the channel ID (for private channels, invite the bot first)',
+  missing_scope: 'add the chat:write bot scope, then reinstall the Slack app',
+  is_archived: 'unarchive the channel or use another channel ID',
 };
 
 /** Posts the message and returns its Slack timestamp. */
