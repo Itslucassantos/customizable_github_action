@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "pull_request": {
+    "number": 7,
+    "title": "Add Slack notifications",
+    "user": {
+      "login": "octocat"
+    },
+    "html_url": "https://github.com/octo-org/demo/pull/7",
+    "head": {
+      "ref": "feat/slack"
+    },
+    "merged": false
+  },
+  "repository": {
+    "full_name": "octo-org/demo"
+  }
+}
